@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reliable Heating & Cooling Solutions | Professional HVAC Services</title>
+    <meta name="description" content="Fast, reliable heating and cooling solutions from professionals you can trust. Get 24/7 emergency repairs, maintenance, and installations.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Modern, Readable Sans-Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind Configuration for Professional Tech Palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navyDark: '#0B1F3A',
+                        hvacBlue: '#007BFF',
+                        lightGray: '#F5F7FA',
+                        accentRed: '#E63946'
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .sticky-nav {
+            background: rgba(11, 31, 58, 0.98);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .emergency-pulse {
+            box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7);
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(230, 57, 70, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-white text-navyDark font-sans antialiased overflow-x-hidden">
+
+    <!-- UTILITY TOP BANNER -->
+    <div class="bg-accentRed text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center relative z-50 flex items-center justify-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-white animate-ping"></span>
+        <span>24/7 Emergency Dispatch Available: </span>
+        <a href="tel:18005554822" class="underline hover:text-navyDark transition ml-1"><i class="fa-solid fa-phone"></i> (800) 555-HVAC</a>
+    </div>
+
+    <!-- STICKY NAVIGATION -->
+    <nav class="sticky top-0 left-0 w-full z-50 sticky-nav text-white border-b border-white/10 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo Space -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="bg-hvacBlue p-2 rounded-lg text-white">
+                    <i class="fa-solid fa-snowflake text-lg group-hover:rotate-180 transition duration-700"></i>
+                </div>
+                <div class="leading-none">
+                    <span class="text-xl font-extrabold tracking-tight block">NEXUS<span class="text-hvacBlue">HVAC</span></span>
+                    <span class="text-[10px] tracking-widest text-gray-400 uppercase font-medium">Heating & Cooling</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center space-x-8 font-semibold tracking-wide text-sm">
+                <a href="#" class="hover:text-hvacBlue transition">Home</a>
+                <a href="#services" class="hover:text-hvacBlue transition">Services</a>
+                <a href="#why-choose-us" class="hover:text-hvacBlue transition">About</a>
+                <a href="#process" class="hover:text-hvacBlue transition">Our Process</a>
+                <a href="#contact" class="hover:text-hvacBlue transition">Contact</a>
+            </div>
+
+            <!-- Conversion Action CTAs -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="tel:18005554822" class="text-white hover:text-hvacBlue font-bold flex items-center gap-2 text-sm transition">
+                    <i class="fa-solid fa-phone-volume text-hvacBlue text-base"></i> (800) 555-HVAC
+                </a>
+                <a href="#contact" class="bg-hvacBlue hover:bg-blue-600 px-5 py-3 text-xs uppercase tracking-wider font-bold transition duration-300 rounded-md">
+                    Get Free Quote
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-white focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Expandable Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navyDark border-t border-white/10 px-6 py-6 space-y-4 tracking-wide font-medium text-sm">
+            <a href="#" class="block py-2 border-b border-white/5 hover:text-hvacBlue transition">Home</a>
+            <a href="#services" class="block py-2 border-b border-white/5 hover:text-hvacBlue transition">Our Services</a>
+            <a href="#why-choose-us" class="block py-2 border-b border-white/5 hover:text-hvacBlue transition">Why Choose Us</a>
+            <a href="#process" class="block py-2 border-b border-white/5 hover:text-hvacBlue transition">Service Process</a>
+            <a href="#contact" class="block py-2 hover:text-hvacBlue transition">Request Booking</a>
+            <div class="pt-4 flex flex-col gap-3">
+                <a href="tel:18005554822" class="w-full text-center bg-accentRed text-white py-3 rounded-md font-bold"><i class="fa-solid fa-phone"></i> Call Emergency Dispatch</a>
+                <a href="#contact" class="w-full text-center bg-hvacBlue text-white py-3 rounded-md font-bold">Request Free Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO SECTION -->
+    <section class="relative min-h-[calc(100vh-5rem)] flex items-center bg-gradient-to-r from-navyDark via-navyDark/95 to-transparent overflow-hidden">
+        <!-- Visual Image Background Panel Structure -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&q=80&w=1600" alt="Professional Technician Repairing AC Unit" class="w-full h-full object-cover object-right md:object-center opacity-30 md:opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-r from-navyDark via-navyDark/80 to-transparent"></div>
+        </div>
+        
+        <!-- Live Floating Action Emergency Service Badge -->
+        <div class="absolute top-6 right-6 z-20 hidden xl:block">
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 flex items-center gap-4 max-w-sm">
+                <div class="w-12 h-12 rounded-full bg-accentRed flex items-center justify-center text-white text-xl emergency-pulse">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm">AC broken down down?</h4>
+                    <p class="text-gray-300 text-xs mt-0.5">We have technicians on call right now for emergency response.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10 w-full">
+            <div class="max-w-3xl text-left" data-aos="fade-right" data-aos-duration="1000">
+                <!-- Highlight Lead Tag -->
+                <span class="inline-flex items-center gap-2 bg-hvacBlue/20 border border-hvacBlue/30 text-hvacBlue text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full mb-6 text-white">
+                    <span class="w-2 h-2 rounded-full bg-hvacBlue animate-pulse"></span> Certified Home Comfort Specialists
+                </span>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                    Reliable Heating & Cooling Solutions <span class="text-hvacBlue">You Can Count On</span>
+                </h1>
+                
+                <p class="text-gray-300 text-base sm:text-xl font-light leading-relaxed mb-8 max-w-2xl">
+                    From emergency repairs to complete energy-efficient system installations, we keep your home perfectly comfortable year-round with dependable HVAC services.
+                </p>
+                
+                <!-- Primary Action High-Conversion Buttons -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+                    <a href="#contact" class="bg-hvacBlue hover:bg-blue-600 text-white text-center text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-md shadow-lg transition duration-300">
+                        Get A Free Quote
+                    </a>
+                    <a href="tel:18005554822" class="bg-accentRed hover:bg-red-600 text-white text-center text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-md shadow-lg transition duration-300 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-phone"></i> Call Now: (800) 555-HVAC
+                    </a>
+                </div>
+
+                <!-- Strategic Conversion Value Trust Indicators -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6 border-t border-white/10 text-white text-xs sm:text-sm font-medium">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-hvacBlue text-base"></i> Licensed & Insured</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-hvacBlue text-base"></i> Fast Response Times</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-hvacBlue text-base"></i> Pro Technicians</div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-hvacBlue text-base"></i> 100% Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: WHY CHOOSE US -->
+    <section id="why-choose-us" class="py-24 bg-lightGray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Editorial Text Summary -->
+                <div class="lg:col-span-5" data-aos="fade-up">
+                    <span class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold block mb-2">Unmatched Integrity</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDark tracking-tight mb-6">Comfort, Reliability, And Service You Can Trust</h2>
+                    <p class="text-gray-600 font-light mb-4 leading-relaxed">
+                        When your heating or cooling system isn't performing properly, you need a professional team that responds quickly and gets the job done right the very first time.
+                    </p>
+                    <p class="text-gray-600 font-light leading-relaxed">
+                        Our experienced field technicians provide dependable HVAC troubleshooting and structural system adjustments that maximize output while safely protecting your investment.
+                    </p>
+                </div>
+
+                <!-- Right Feature Cards Display Grid Layout -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 transition duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="w-12 h-12 rounded-lg bg-hvacBlue/10 text-hvacBlue flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-truck-fast"></i></div>
+                        <h3 class="text-lg font-bold text-navyDark mb-2">Fast Service</h3>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">Prompt dispatch response windows safely locked when you need us most.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 transition duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="200">
+                        <div class="w-12 h-12 rounded-lg bg-hvacBlue/10 text-hvacBlue flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-user-shield"></i></div>
+                        <h3 class="text-lg font-bold text-navyDark mb-2">Expert Technicians</h3>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">NATE-certified professionals thoroughly vetted and committed to quality work.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 transition duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-12 h-12 rounded-lg bg-hvacBlue/10 text-hvacBlue flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                        <h3 class="text-lg font-bold text-navyDark mb-2">Honest Pricing</h3>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">Completely transparent itemized estimates with zero flat-rate surprises.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 transition duration-300 hover:shadow-md" data-aos="fade-up" data-aos-delay="400">
+                        <div class="w-12 h-12 rounded-lg bg-hvacBlue/10 text-hvacBlue flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-heart-circle-check"></i></div>
+                        <h3 class="text-lg font-bold text-navyDark mb-2">Customer Satisfaction</h3>
+                        <p class="text-gray-500 text-sm font-light leading-relaxed">We stand strictly behind our labor guarantees with outstanding care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: SERVICES SECTION -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold block mb-2">What We Do</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDark tracking-tight">Complete HVAC Services</h2>
+                <p class="text-gray-500 text-base font-light mt-3">Professional residential and commercial heating and cooling solutions engineered for every season.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="border border-gray-200 hover:border-hvacBlue p-8 rounded-xl transition duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-hvacBlue flex items-center justify-center text-xl mb-6 group-hover:bg-hvacBlue group-hover:text-white transition duration-300"><i class="fa-solid fa-temperature-arrow-down"></i></div>
+                        <h3 class="text-xl font-bold text-navyDark mb-3">Air Conditioning Repair</h3>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">Fast diagnostic isolation and comprehensive repairs to instantly restore cooling performance when outdoor temps skyrocket.</p>
+                    </div>
+                    <a href="#contact" class="text-hvacBlue font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1 hover:gap-2 transition-all">Learn More <i class="fa-solid fa-arrow-right-long text-[10px]"></i></a>
+                </div>
+                <!-- Card 2 -->
+                <div class="border border-gray-200 hover:border-hvacBlue p-8 rounded-xl transition duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-hvacBlue flex items-center justify-center text-xl mb-6 group-hover:bg-hvacBlue group-hover:text-white transition duration-300"><i class="fa-solid fa-wind"></i></div>
+                        <h3 class="text-xl font-bold text-navyDark mb-3">Air Conditioning Installation</h3>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">Premium modern energy-efficient SEER2 cooling equipment accurately designed and safely installed into your existing framework.</p>
+                    </div>
+                    <a href="#contact" class="text-hvacBlue font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1 hover:gap-2 transition-all">Learn More <i class="fa-solid fa-arrow-right-long text-[10px]"></i></a>
+                </div>
+                <!-- Card 3 -->
+                <div class="border border-gray-200 hover:border-hvacBlue p-8 rounded-xl transition duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-hvacBlue flex items-center justify-center text-xl mb-6 group-hover:bg-hvacBlue group-hover:text-white transition duration-300"><i class="fa-solid fa-fire-burner"></i></div>
+                        <h3 class="text-xl font-bold text-navyDark mb-3">Heating Repair</h3>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">Dependable furnace and heat pump diagnostic system tracking to guarantee your family stays secure against dangerous sub-zero cold.</p>
+                    </div>
+                    <a href="#contact" class="text-hvacBlue font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1 hover:gap-2 transition-all">Learn More <i class="fa-solid fa-arrow-right-long text-[10px]"></i></a>
+                </div>
+                <!-- Card 4 -->
+                <div class="border border-gray-200 hover:border-hvacBlue p-8 rounded-xl transition duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="400">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-hvacBlue flex items-center justify-center text-xl mb-6 group-hover:bg-hvacBlue group-hover:text-white transition duration-300"><i class="fa-solid fa-house-fire"></i></div>
+                        <h3 class="text-xl font-bold text-navyDark mb-3">Heating Installation</h3>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">High-performance gas furnaces and hybrid heating networks precisely built to deliver reliable long-term thermal indoor performance.</p>
+                    </div>
+                    <a href="#contact" class="text-hvacBlue font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1 hover:gap-2 transition-all">Learn More <i class="fa-solid fa-arrow-right-long text-[10px]"></i></a>
+                </div>
+                <!-- Card 5 -->
+                <div class="border border-gray-200 hover:border-hvacBlue p-8 rounded-xl transition duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="500">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-hvacBlue flex items-center justify-center text-xl mb-6 group-hover:bg-hvacBlue group-hover:text-white transition duration-300"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h3 class="text-xl font-bold text-navyDark mb-3">Preventative Maintenance</h3>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">Extensive, multi-point multi-season tune-ups engineered to minimize component breakdowns and control system degradation.</p>
+                    </div>
+                    <a href="#contact" class="text-hvacBlue font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1 hover:gap-2 transition-all">Learn More <i class="fa-solid fa-arrow-right-long text-[10px]"></i></a>
+                </div>
+                <!-- Card 6 -->
+                <div class="border border-gray-200 hover:border-hvacBlue p-8 rounded-xl transition duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="600">
+                    <div>
+                        <div class="w-12 h-12 rounded-full bg-blue-50 text-hvacBlue flex items-center justify-center text-xl mb-6 group-hover:bg-hvacBlue group-hover:text-white transition duration-300"><i class="fa-solid fa-shield-virus"></i></div>
+                        <h3 class="text-xl font-bold text-navyDark mb-3">Indoor Air Quality Solutions</h3>
+                        <p class="text-gray-600 text-sm font-light leading-relaxed mb-6">Advanced HEPA filtration setups, UV light purifiers, and humidifier configurations for cleaner, safe, highly balanced home air flow.</p>
+                    </div>
+                    <a href="#contact" class="text-hvacBlue font-bold text-xs uppercase tracking-wider inline-flex items-center gap-1 hover:gap-2 transition-all">Learn More <i class="fa-solid fa-arrow-right-long text-[10px]"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: EMERGENCY SERVICES SECTION -->
+    <section class="bg-accentRed py-16 text-white relative overflow-hidden shadow-inner">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
+            <div class="text-center lg:text-left max-w-2xl" data-aos="fade-right">
+                <div class="inline-block bg-white text-accentRed font-black uppercase text-xs tracking-widest px-3 py-1 rounded mb-3">Urgent Care Action</div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">HVAC Emergencies Don't Wait</h2>
+                <p class="text-white/90 font-light text-base sm:text-lg">
+                    Unexpected critical heating or cooling failures can hit your home at any hour. Our local operations dispatch center is live and active right now to protect your space.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto" data-aos="fade-left">
+                <a href="tel:18005554822" class="w-full sm:w-auto text-center bg-navyDark text-white hover:bg-navyDark/90 px-8 py-4 uppercase font-bold tracking-wider text-sm rounded-md transition shadow-xl flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-phone-flip text-accentRed"></i> Request Emergency Service
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: PROCESS SECTION -->
+    <section id="process" class="py-24 bg-lightGray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold block mb-2">How It Works</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDark tracking-tight">Our Simple Service Process</h2>
+            </div>
+
+            <!-- Steps Layout Visual Timeline -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Step 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm text-center relative" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-10 h-10 rounded-full bg-hvacBlue text-white font-extrabold text-sm flex items-center justify-center mx-auto mb-4">01</div>
+                    <h3 class="text-lg font-bold text-navyDark mb-2">Request Service</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed">Submit our secure fast online quote portal or call us directly.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm text-center relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-10 h-10 rounded-full bg-hvacBlue text-white font-extrabold text-sm flex items-center justify-center mx-auto mb-4">02</div>
+                    <h3 class="text-lg font-bold text-navyDark mb-2">Professional Assessment</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed">Our uniformed technician arrives on schedule to analyze your machinery.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm text-center relative" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-10 h-10 rounded-full bg-hvacBlue text-white font-extrabold text-sm flex items-center justify-center mx-auto mb-4">03</div>
+                    <h3 class="text-lg font-bold text-navyDark mb-2">Clear Recommendation</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed">Get a clear, honest explanation alongside flat-rate transparency pricing.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm text-center relative" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-10 h-10 rounded-full bg-hvacBlue text-white font-extrabold text-sm flex items-center justify-center mx-auto mb-4">04</div>
+                    <h3 class="text-lg font-bold text-navyDark mb-2">Fast Resolution</h3>
+                    <p class="text-gray-500 text-sm font-light leading-relaxed">We execute the critical repairs efficiently and restore safe performance tracking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: ABOUT SECTION -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <!-- Left Imagery Column Area -->
+            <div class="lg:col-span-6 relative" data-aos="fade-right">
+                <div class="absolute inset-0 bg-hvacBlue rounded-2xl transform translate-x-3 translate-y-3 z-0"></div>
+                <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7eed?auto=format&fit=crop&q=80&w=800" alt="HVAC Dispatch Logistics Center" class="w-full object-cover rounded-2xl shadow-xl relative z-10">
+            </div>
+
+            <!-- Right Content Bio Column Area -->
+            <div class="lg:col-span-6" data-aos="fade-left">
+                <span class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold block mb-2">Who We Are</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDark tracking-tight mb-6">Dedicated To Your Complete Comfort</h2>
+                <p class="text-gray-600 font-light leading-relaxed mb-6">
+                    Our operating mission is completely straightforward: deliver dependable, high-caliber HVAC configurations that modern homeowners can rely on without hesitation. 
+                </p>
+                <p class="text-gray-600 font-light leading-relaxed mb-8">
+                    From basic seasonal filter modifications to high-capacity ductless system replacements, our organizational workflow places absolute focus on structural workmanship integrity and enduring client trust.
+                </p>
+
+                <!-- Core Brand Values Array Layout -->
+                <div class="grid grid-cols-2 gap-4 text-sm font-bold text-navyDark">
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-hvacBlue"></i> Certified Team</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-hvacBlue"></i> Precision Engineering</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-hvacBlue"></i> Dependable Dispatch</div>
+                    <div class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-hvacBlue"></i> Customer-First Core</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: BENEFITS SECTION -->
+    <section class="py-24 bg-lightGray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold block mb-2">Proactive Care Advantages</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDark tracking-tight">Why HVAC Maintenance Matters</h2>
+            </div>
+
+            <!-- Modern Infographic-Style Grid Display Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl flex items-start gap-4 border border-gray-100" data-aos="zoom-in" data-aos-delay="50">
+                    <div class="bg-green-100 text-green-600 p-3 rounded-lg text-lg"><i class="fa-solid fa-sack-dollar"></i></div>
+                    <div>
+                        <h3 class="font-bold text-navyDark mb-1">Lower Energy Bills</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm font-light leading-relaxed">Calibrated internal airflow controls minimize monthly power pull requirements seamlessly.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl flex items-start gap-4 border border-gray-100" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="bg-blue-100 text-hvacBlue p-3 rounded-lg text-lg"><i class="fa-solid fa-gauge-high"></i></div>
+                    <div>
+                        <h3 class="font-bold text-navyDark mb-1">Maximize Output Performance</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm font-light leading-relaxed">Removes performance friction to generate precise targeted temperature stabilization.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl flex items-start gap-4 border border-gray-100" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="bg-purple-100 text-purple-600 p-3 rounded-lg text-lg"><i class="fa-solid fa-hourglass-high"></i></div>
+                    <div>
+                        <h3 class="font-bold text-navyDark mb-1">Extend Equipment Lifespan</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm font-light leading-relaxed">Routine thermal balancing intercepts premature engine degradation mechanisms safely.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl flex items-start gap-4 border border-gray-100" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="bg-orange-100 text-orange-600 p-3 rounded-lg text-lg"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div>
+                        <h3 class="font-bold text-navyDark mb-1">Prevent Costly Breakdowns</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm font-light leading-relaxed">Flags weak components during inspection before they turn into critical failures.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl flex items-start gap-4 border border-gray-100" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="bg-teal-100 text-teal-600 p-3 rounded-lg text-lg"><i class="fa-solid fa-couch"></i></div>
+                    <div>
+                        <h3 class="font-bold text-navyDark mb-1">Improve Indoor Comfort</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm font-light leading-relaxed">Eliminates uneven ambient hot/cold spots across room dimensions uniformly.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl flex items-start gap-4 border border-gray-100" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="bg-red-100 text-accentRed p-3 rounded-lg text-lg"><i class="fa-solid fa-lungs"></i></div>
+                    <div>
+                        <h3 class="font-bold text-navyDark mb-1">Maintain Healthy Air Quality</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm font-light leading-relaxed">Intercepts and strains deep biological pollen contaminants within dynamic spaces.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: TESTIMONIALS -->
+    <section class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold block mb-2">Verified Feedback</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-navyDark tracking-tight">What Our Customers Say</h2>
+            </div>
+
+            <!-- Review Cards Layout Container Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial Card 1 -->
+                <div class="bg-lightGray p-8 rounded-xl border border-gray-200 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+                    <div>
+                        <div class="text-yellow-500 text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-gray-600 font-light italic text-sm leading-relaxed mb-6">"Our air conditioner went completely flat in the middle of a major heatwave. They responded quickly and fixed our AC the same day. Saved us completely!"</p>
+                    </div>
+                    <span class="text-xs font-bold uppercase text-navyDark tracking-wide">— David L.</span>
+                </div>
+                <!-- Testimonial Card 2 -->
+                <div class="bg-lightGray p-8 rounded-xl border border-gray-200 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+                    <div>
+                        <div class="text-yellow-500 text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-gray-600 font-light italic text-sm leading-relaxed mb-6">"The tech who evaluated our furnace setup was incredibly professional, honest, and extremely knowledgeable. Excellent clean business standards."</p>
+                    </div>
+                    <span class="text-xs font-bold uppercase text-navyDark tracking-wide">— Marcus G.</span>
+                </div>
+                <!-- Testimonial Card 3 -->
+                <div class="bg-lightGray p-8 rounded-xl border border-gray-200 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+                    <div>
+                        <div class="text-yellow-500 text-sm mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p class="text-gray-600 font-light italic text-sm leading-relaxed mb-6">"The modern high-efficiency heat pump installation process was smooth from start to finish. Our monthly utility power bills have already dropped."</p>
+                    </div>
+                    <span class="text-xs font-bold uppercase text-navyDark tracking-wide">— Brenda K.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: SERVICE AREA SECTION -->
+    <section class="py-24 bg-lightGray border-t border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Service Area Details -->
+            <div class="lg:col-span-5" data-aos="fade-right">
+                <span class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold block mb-2">Our Footprint</span>
+                <h2 class="text-3xl font-extrabold text-navyDark tracking-tight mb-4">Proudly Serving Local Homeowners</h2>
+                <p class="text-gray-600 font-light text-sm sm:text-base leading-relaxed mb-6">
+                    Providing dependable prompt HVAC dispatch operations throughout our core municipal neighborhoods and surrounding regional suburbs.
+                </p>
+                <div class="grid grid-cols-2 gap-3 text-sm font-semibold text-navyDark">
+                    <div><i class="fa-solid fa-map-pin text-accentRed mr-2"></i> Metro Core Area</div>
+                    <div><i class="fa-solid fa-map-pin text-accentRed mr-2"></i> North Suburbs</div>
+                    <div><i class="fa-solid fa-map-pin text-accentRed mr-2"></i> East Valley</div>
+                    <div><i class="fa-solid fa-map-pin text-accentRed mr-2"></i> Westside Communities</div>
+                    <div><i class="fa-solid fa-map-pin text-accentRed mr-2"></i> Southern County Line</div>
+                    <div><i class="fa-solid fa-map-pin text-accentRed mr-2"></i> Surrounding Districts</div>
+                </div>
+            </div>
+
+            <!-- Simulated Graphic Service Map Display Panel -->
+            <div class="lg:col-span-7 bg-white p-4 rounded-xl shadow-sm border border-gray-200 relative" data-aos="fade-left">
+                <div class="w-full bg-blue-50 border-2 border-dashed border-hvacBlue/20 h-64 sm:h-80 rounded-lg flex items-center justify-center text-center relative overflow-hidden">
+                    <!-- Standard vector graphics layer backdrop styling pattern replacement logic -->
+                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#007BFF_2px,transparent_2px)] [background-size:24px_24px]"></div>
+                    <div class="relative z-10 px-4">
+                        <div class="w-16 h-16 bg-hvacBlue text-white text-2xl flex items-center justify-center rounded-full shadow-lg mx-auto mb-3 animate-bounce"><i class="fa-solid fa-location-dot"></i></div>
+                        <h4 class="font-bold text-navyDark text-lg">Fast Local Dispatch Network Connected</h4>
+                        <p class="text-gray-500 font-light text-xs mt-1 max-w-sm">Technicians are strategically distributed to guarantee the fastest local arrival response windows.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 10: STRONG CTA SECTION -->
+    <section class="py-20 bg-navyDark text-white relative text-center overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#007BFF_1.5px,transparent_1.5px)] [background-size:20px_20px] opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10" data-aos="zoom-in">
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">Need Heating Or Cooling Service?</h2>
+            <p class="text-gray-300 font-light max-w-lg mx-auto mb-8 text-sm sm:text-base">
+                Whether you need troubleshooting repairs, urgent maintenance, or a comprehensive replacement estimate, our technicians are ready to step in.
+            </p>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+                <a href="#contact" class="bg-hvacBlue hover:bg-blue-600 text-white text-center text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-md shadow-xl transition duration-300">
+                    Get Your Free Quote
+                </a>
+                <a href="tel:18005554822" class="bg-transparent border border-white hover:bg-white hover:text-navyDark text-white text-center text-sm font-bold uppercase tracking-wider px-8 py-4 rounded-md transition duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone-volume"></i> Call (800) 555-HVAC
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 11: CONTACT SECTION (OPTIMIZED LEAD FORM) -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6" data-aos="fade-up">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-navyDark tracking-tight">Request Service Today</h2>
+                <p class="text-xs text-gray-500 uppercase tracking-widest font-semibold mt-2">Fill out our form below to schedule a fast assessment</p>
+            </div>
+
+            <form action="#" method="POST" class="space-y-6 bg-lightGray p-6 sm:p-10 rounded-2xl border border-gray-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-bold text-navyDark mb-2">Your Name</label>
+                        <input type="text" required placeholder="John Doe" class="w-full bg-white border border-gray-300 focus:border-hvacBlue p-3 rounded-md text-sm outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-bold text-navyDark mb-2">Phone Number</label>
+                        <input type="tel" required placeholder="(555) 123-4567" class="w-full bg-white border border-gray-300 focus:border-hvacBlue p-3 rounded-md text-sm outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-navyDark mb-2">Email Address</label>
+                    <input type="email" required placeholder="john@example.com" class="w-full bg-white border border-gray-300 focus:border-hvacBlue p-3 rounded-md text-sm outline-none transition">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-bold text-navyDark mb-2">Service Needed</label>
+                        <select class="w-full bg-white border border-gray-300 focus:border-hvacBlue p-3 rounded-md text-sm outline-none transition text-gray-600 font-medium">
+                            <option>Air Conditioning Repair</option>
+                            <option>Air Conditioning Installation</option>
+                            <option>Heating System Repair</option>
+                            <option>Heating System Installation</option>
+                            <option>Preventative Tune-Up</option>
+                            <option>Indoor Air Quality Assessment</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider font-bold text-navyDark mb-2">Property Type</label>
+                        <select class="w-full bg-white border border-gray-300 focus:border-hvacBlue p-3 rounded-md text-sm outline-none transition text-gray-600 font-medium">
+                            <option>Residential Home</option>
+                            <option>Commercial Property</option>
+                            <option>Multi-Family Complex</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-wider font-bold text-navyDark mb-2">Message / System Symptoms</label>
+                    <textarea rows="4" placeholder="Please describe the issue you are experiencing..." class="w-full bg-white border border-gray-300 focus:border-hvacBlue p-3 rounded-md text-sm outline-none transition"></textarea>
+                </div>
+
+                <div class="text-center pt-2">
+                    <button type="submit" class="w-full bg-hvacBlue hover:bg-blue-600 text-white font-bold text-sm uppercase tracking-wider py-4 rounded-md shadow-md transition duration-300">
+                        Request Service
+                    </button>
+                    <p class="text-[11px] text-gray-500 mt-3 font-medium"><i class="fa-solid fa-user-lock"></i> Trust Statement: We respect your privacy and respond to inquiries as quickly as possible.</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- SECTION 12: FOOTER -->
+    <footer class="bg-navyDark text-white pt-16 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <!-- Brand Info -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2">
+                    <div class="bg-hvacBlue p-2 rounded-lg text-white">
+                        <i class="fa-solid fa-snowflake text-base"></i>
+                    </div>
+                    <span class="text-lg font-extrabold tracking-tight">NEXUS<span class="text-hvacBlue">HVAC</span></span>
+                </div>
+                <p class="text-gray-400 font-light text-xs sm:text-sm leading-relaxed">
+                    Fast, reliable heating and cooling solutions from industry professionals you can trust completely. Available for emergency response.
+                </p>
+                <div class="pt-2 text-sm font-bold text-white">
+                    <p class="flex items-center gap-2"><i class="fa-solid fa-clock text-hvacBlue"></i> Hours: 24/7 Service Available</p>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold mb-4">Quick Links</h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400 font-medium">
+                    <li><a href="#" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#services" class="hover:text-white transition">Our Services</a></li>
+                    <li><a href="#why-choose-us" class="hover:text-white transition">About Our Team</a></li>
+                    <li><a href="#process" class="hover:text-white transition">Service Process</a></li>
+                    <li><a href="#contact" class="hover:text-white transition">Service Areas Map</a></li>
+                </ul>
+            </div>
+
+            <!-- Services Menu Area -->
+            <div>
+                <h4 class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold mb-4">Core Services</h4>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-gray-400 font-medium">
+                    <li><a href="#services" class="hover:text-white transition">AC Diagnosis & Repair</a></li>
+                    <li><a href="#services" class="hover:text-white transition">AC System Installation</a></li>
+                    <li><a href="#services" class="hover:text-white transition">Heating Furnace Repair</a></li>
+                    <li><a href="#services" class="hover:text-white transition">Heating Installation</a></li>
+                    <li><a href="#services" class="hover:text-white transition">Preventative Maintenance</a></li>
+                </ul>
+            </div>
+
+            <!-- Live Dispatch Contact Info -->
+            <div>
+                <h4 class="text-hvacBlue text-xs uppercase tracking-widest font-extrabold mb-4">Contact Dispatch</h4>
+                <p class="text-gray-400 text-xs sm:text-sm font-light mb-4">Reach out to our customer care center for rapid job booking allocation.</p>
+                <a href="tel:18005554822" class="text-white hover:text-hvacBlue font-extrabold text-base block mb-4">
+                    <i class="fa-solid fa-phone text-hvacBlue"></i> (800) 555-HVAC
+                </a>
+                <div class="flex space-x-4 text-gray-400 text-base">
+                    <a href="#" class="hover:text-hvacBlue transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-hvacBlue transition"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="hover:text-hvacBlue transition"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-hvacBlue transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-white/10 text-center text-xs text-gray-500 font-medium tracking-wide">
+            <p>&copy; 2026 Nexus HVAC Network. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SCRIPTS CODE -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Core Scroll Animations safely 
+        AOS.init({
+            once: true,
+            offset: 120
+        });
+
+        // Mobile Nav Drawer Toggle Mechanism logic
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Automatically collapse tracking menu on deep-link scroll execution jump
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
